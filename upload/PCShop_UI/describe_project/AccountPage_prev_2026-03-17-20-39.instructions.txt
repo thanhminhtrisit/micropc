@@ -1,0 +1,8 @@
+Backup note (generated due to large file):
+
+- Source file: `src/features/account/AccountPage.tsx`
+- Requested backup: pre-change version from git `HEAD`
+- Retrieve exact content using:
+
+  git show HEAD:src/features/account/AccountPage.tsx
+

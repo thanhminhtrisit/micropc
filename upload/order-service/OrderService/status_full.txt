@@ -1,0 +1,33 @@
+interactive rebase in progress; onto 7a9c8d3
+Last command done (1 command done):
+   pick 2942177 chore(order-service): update configurations and dependencies
+Next commands to do (3 remaining commands):
+   pick 470a129 feat(order-service): update entities, DTOs, and repositories (removed CartStatus)
+   pick c634089 feat(order-service): implement checkout, rollback, and update services
+  (use "git rebase --edit-todo" to view and edit)
+You are currently rebasing branch 'main' on '7a9c8d3'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   .gitignore
+	modified:   pom.xml
+	new file:   src/main/java/com/sum25/chutanphat/orderservice/config/FeignClientInterceptor.java
+	new file:   src/main/java/com/sum25/chutanphat/orderservice/config/OpenApiConfig.java
+	deleted:    src/main/resources/application.properties
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   src/main/java/com/sum25/chutanphat/orderservice/OrderServiceApplication.java
+	both added:      src/main/resources/application.yml
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	build.log
+	compile_error.log
+	compile_output.txt
+	status_full.txt
+

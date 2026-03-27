@@ -1,0 +1,3 @@
+com\mss\api_gateway\ApiGatewayApplication.class
+com\mss\api_gateway\config\SecurityConfig.class
+com\mss\api_gateway\fillter\AuthHeaderFilter.class

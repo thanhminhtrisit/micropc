@@ -1,0 +1,136 @@
+server:
+  port: 9090
+  forward-headers-strategy: framework
+
+spring:
+  config:
+    import: "optional:file:.env[.properties],optional:file:api-gateway/.env[.properties]"
+  application:
+    name: api-gateway
+  # ============ KEYCLOAK JWT (uncomment khi bật security) ============
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/micropc}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8080/realms/micropc/protocol/openid-connect/certs}
+  cloud:
+    gateway:
+      server:
+        webflux:
+
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+          routes:
+            # ============ SWAGGER API-DOCS ============
+            - id: order-swagger
+              uri: lb://ORDERSERVICE
+              predicates:
+                - Path=/docs/order-service/**
+              filters:
+                - RewritePath=/docs/order-service/(?<segment>.*), /$\{segment}
+
+            - id: product-swagger
+              uri: lb://PRODUCTSERVICE
+              predicates:
+                - Path=/docs/product-service/**
+              filters:
+                - RewritePath=/docs/product-service/(?<segment>.*), /$\{segment}
+
+            - id: user-swagger
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/docs/user-service/**
+              filters:
+                - RewritePath=/docs/user-service/(?<segment>.*), /$\{segment}
+
+
+            # ============ USER SERVICE (port 8083) ============
+            # Đặt trước product-service vì cùng prefix /api/v1/
+            - id: user-service-users
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/v1/users/**
+              order: 10
+
+            - id: product-service-admin-pc-types
+              uri: lb://PRODUCTSERVICE
+              predicates:
+                - Path=/api/v1/admin/pc-types/**
+              order: 15
+
+            - id: user-service-admin
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/v1/admin/**
+              order: 20
+
+            - id: user-service-internal
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/api/v1/internal/**
+              order: 30
+
+            # ============ ORDER SERVICE (port 8081) ============
+            - id: order-service
+              uri: lb://ORDERSERVICE
+              predicates:
+                - Path=/api/v1/carts/**,/api/v1/cart-items/**,/api/v1/orders/**,/api/v1/order-items/**,/api/v1/promotions/**,/api/v1/payment/**
+              order: 25
+
+            # ============ PRODUCT SERVICE (port 8082) ============
+            # Catch-all cho /api/v1/** (sau user-service routes)
+            - id: product-service
+              uri: lb://PRODUCTSERVICE
+              predicates:
+                - Path=/api/v1/**
+              order: 100
+
+            # ============ KEYCLOAK (port 8080) ============
+            - id: keycloak
+              uri: ${KEYCLOAK_URL:http://localhost:8080}
+              predicates:
+                - Path=/auth/**
+
+
+# ============ EUREKA ============
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVICE_URL:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+# ============ SWAGGER UI AGGREGATION ============
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Order Service
+        url: /docs/order-service/v3/api-docs
+      - name: Product Service
+        url: /docs/product-service/v3/api-docs
+      - name: User Service
+        url: /docs/user-service/v3/api-docs
+  api-docs:
+    enabled: true
+
+
+
+# ============ ACTUATOR ============
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true
+
+# ============ LOGGING ============
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.http.server.reactive: DEBUG

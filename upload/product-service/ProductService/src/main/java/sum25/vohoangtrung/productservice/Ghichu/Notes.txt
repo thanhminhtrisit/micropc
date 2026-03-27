@@ -1,0 +1,43 @@
+## Sơ đồ logic luồng dữ liệu
+
+### Một số lưu ý quan trọng khi triển khai
+
+#### 1. Chính sách bảo hành theo Thương hiệu (Brand-based Warranty)
+
+Hiện tại hệ thống đã chuyển sang quản lý bảo hành theo Thương hiệu. Mỗi sản phẩm (Product) thuộc về một Brand, 
+và mỗi Brand sẽ có các chính sách bảo hành (WarrantyPolicy) tương ứng. Khi truy vấn bảo hành của một biến thể,
+hệ thống sẽ tra cứu thông qua Brand của sản phẩm gốc.
+
+#### 2. Đồng bộ dữ liệu (Data Integrity)
+
+Vì hệ thống sử dụng MongoDB, tính toàn vẹn dữ liệu không được ràng buộc chặt chẽ như SQL.
+Hãy đảm bảo rằng khi bạn cập nhật hoặc xóa một VariantOption, các bản ghi liên quan trong
+ProductVariantOption cũng phải được xử lý tương ứng để tránh tình trạng dữ liệu "mồ côi" (orphan data).
+
+#### 3. Tối ưu hóa bộ lọc (Filtering)
+
+Để hỗ trợ tính năng lọc cấu hình như trên Phong Vũ (ví dụ: tìm laptop theo dung lượng RAM, loại CPU),
+các API lấy danh sách sản phẩm cần thực hiện query linh hoạt qua ProductVariantOption.
+
+
+
+2. Luồng hoạt động (Siêu đơn giản)
+Bước 1: Kích hoạt bảo hành (Admin làm)
+Khi bán xong một cái máy, Admin (hoặc nhân viên cửa hàng) mở một form "Kích hoạt bảo hành" lên, nhập vào:
+
+Số điện thoại khách: 0987654321
+
+Chọn máy (Variant): Laptop Dell XPS i7
+
+Chọn gói bảo hành: 12 Tháng
+
+Bấm Lưu -> Hệ thống tạo ra 1 record trong bảng WarrantyRegistration và tự tính luôn expirationDate (Ngày hết hạn = Hôm nay + 12 tháng).
+
+Bước 2: Khách hàng tra cứu (User làm)
+Bạn làm một giao diện tra cứu bảo hành trên web. Khách chỉ cần:
+
+Gõ Số điện thoại 0987654321 vào ô tìm kiếm.
+
+Backend gọi hàm: warrantyRegistrationRepo.findByCustomerPhone(phone)
+
+Lấy được record ra, ném thẳng ra màn hình: "Laptop Dell XPS i7 - Bảo hành đến ngày: 17/02/2027 (Trạng thái: ACTIVE)".

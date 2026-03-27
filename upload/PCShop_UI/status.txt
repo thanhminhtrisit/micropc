@@ -1,0 +1,93 @@
+﻿ M package-lock.json
+ M package.json
+ M src/components/ui/avatar.tsx
+ M src/components/ui/dialog.tsx
+ M src/components/ui/select.tsx
+ M src/components/ui/sonner.tsx
+ M src/components/ui/table.tsx
+ M src/components/ui/textarea.tsx
+ M src/contexts/ShopContext.tsx
+ M src/features/account/AccountLayout.tsx
+ M src/features/account/AccountPage.tsx
+ M src/features/account/AddressesPage.tsx
+ M src/features/admin/AdminLayout.tsx
+ D src/features/admin/FulfillmentPage.tsx
+ M src/features/cart/CartPage.tsx
+ M src/features/checkout/api/orderApi.ts
+ M src/features/header/Header.tsx
+ M src/features/home/BestSellerSection.tsx
+ M src/features/home/FlashSaleSection.tsx
+ M src/features/home/HeroBanner.tsx
+ M src/features/home/SidebarMenu.tsx
+ M src/features/pc-builder/components/PCBuilderAIPanel.tsx
+ M src/features/pc-builder/components/PCBuilderManualPanel.tsx
+ M src/features/pc-builder/services/PcBuildService.ts
+ M src/routes.tsx
+ M src/screens/HomePage.tsx
+ M src/shared/services/apiClient.ts
+?? CHANGELOG.md
+?? PROJECT_OVERVIEW.md
+?? WORKFLOWS.md
+?? admin-pctype-fe-guide.md
+?? describe_project/CHANGELOG.md
+?? describe_project/PROJECT_OVERVIEW.md
+?? describe_project/README.md
+?? describe_project/README_prev_2026-03-17-20-39.md
+?? describe_project/WORKFLOWS.md
+?? installment_payment_flow.md
+?? order-service-api-docs.md
+?? pc-builder-flow-and-checkout.md
+?? src/components/ui/accordion.tsx
+?? src/components/ui/alert-dialog.tsx
+?? src/components/ui/alert.tsx
+?? src/components/ui/aspect-ratio.tsx
+?? src/components/ui/badge.tsx
+?? src/components/ui/breadcrumb.tsx
+?? src/components/ui/button-group.tsx
+?? src/components/ui/calendar.tsx
+?? src/components/ui/carousel.tsx
+?? src/components/ui/chart.tsx
+?? src/components/ui/checkbox.tsx
+?? src/components/ui/collapsible.tsx
+?? src/components/ui/combobox.tsx
+?? src/components/ui/command.tsx
+?? src/components/ui/context-menu.tsx
+?? src/components/ui/direction.tsx
+?? src/components/ui/drawer.tsx
+?? src/components/ui/empty.tsx
+?? src/components/ui/field.tsx
+?? src/components/ui/hover-card.tsx
+?? src/components/ui/input-group.tsx
+?? src/components/ui/input-otp.tsx
+?? src/components/ui/item.tsx
+?? src/components/ui/kbd.tsx
+?? src/components/ui/menubar.tsx
+?? src/components/ui/native-select.tsx
+?? src/components/ui/navigation-menu.tsx
+?? src/components/ui/pagination.tsx
+?? src/components/ui/popover.tsx
+?? src/components/ui/progress.tsx
+?? src/components/ui/radio-group.tsx
+?? src/components/ui/resizable.tsx
+?? src/components/ui/scroll-area.tsx
+?? src/components/ui/separator.tsx
+?? src/components/ui/sheet.tsx
+?? src/components/ui/sidebar.tsx
+?? src/components/ui/skeleton.tsx
+?? src/components/ui/slider.tsx
+?? src/components/ui/spinner.tsx
+?? src/components/ui/switch.tsx
+?? src/components/ui/tabs.tsx
+?? src/components/ui/toggle-group.tsx
+?? src/components/ui/toggle.tsx
+?? src/components/ui/tooltip.tsx
+?? src/features/account/MyPcBuilds.tsx
+?? src/features/account/components/
+?? src/features/admin/AdminPcTypesPage.tsx
+?? src/features/admin/api/adminPcTypeApi.ts
+?? src/features/admin/technician/
+?? src/hooks/
+?? src/shared/hooks/
+?? src/shared/utils/
+?? status.txt
+?? technician-guide.md
